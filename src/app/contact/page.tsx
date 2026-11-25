@@ -1,6 +1,7 @@
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { OfficeMap } from "@/components/OfficeMap";
+import { SocialLinks } from "@/components/SocialLinks";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
@@ -32,7 +33,7 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal delay={100} className="space-y-8">
-            <Photo photo={photos.corridor} ratio="aspect-[16/9]" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <Photo photo={photos.facade} ratio="aspect-[16/9]" sizes="(min-width: 1024px) 40vw, 100vw" />
             <div className="card divide-y divide-line">
               {items.map(({ icon: I, label, body }) => (
                 <div key={label} className="flex gap-4 p-6">
@@ -64,6 +65,14 @@ export default function ContactPage() {
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" /> Message on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
             </a>
+
+            <div className="card flex flex-wrap items-center justify-between gap-4 p-6">
+              <div>
+                <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-ink">Follow us</h3>
+                <p className="mt-1 text-[0.95rem]">Instagram, Facebook, LinkedIn and YouTube.</p>
+              </div>
+              <SocialLinks className="border border-line text-ink hover:bg-primary hover:text-on-primary" />
+            </div>
 
             <OfficeMap className="h-72" />
           </Reveal>

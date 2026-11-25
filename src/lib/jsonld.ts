@@ -1,4 +1,4 @@
-import { contact, firm, founder } from "@/data/site";
+import { contact, firm, founder, social } from "@/data/site";
 
 /** schema.org: AccountingService + LocalBusiness, with the founder as a Person. */
 export function organizationSchema() {
@@ -11,6 +11,7 @@ export function organizationSchema() {
     description: `${firm.tagline} in ${firm.city}, ${firm.region}.`,
     url: firm.siteUrl,
     slogan: firm.signature,
+    sameAs: social.map((x) => x.href),
     ...(real && { telephone: contact.phoneTel, email: contact.email }),
     address: { "@type": "PostalAddress", streetAddress: contact.streetAddress, postalCode: contact.postalCode, addressLocality: firm.city, addressRegion: firm.region, addressCountry: "IN" },
     areaServed: [{ "@type": "AdministrativeArea", name: firm.region }, "India"],

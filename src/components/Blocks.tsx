@@ -45,10 +45,10 @@ export function ServiceCard({ service }: { service: Service }) {
   );
 }
 
-/** Closing pastel band carrying the signature line. Informational: links to the contact page only. */
+/** Closing buttery-yellow band carrying the signature line. Informational: links to the contact page only. */
 export function CtaBand({ title = "Your Trust. Our Expertise. Your Growth.", text, label = "Get in Touch" }: { title?: string; text?: string; label?: string }) {
   return (
-    <section className="bg-rose py-16 md:py-20">
+    <section className="bg-butter py-16 md:py-20">
       <Reveal className="container grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div>
           <p className="eyebrow">{firm.name}</p>

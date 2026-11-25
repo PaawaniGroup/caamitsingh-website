@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { DisclaimerModal } from "@/components/DisclaimerModal";
 import { FloatingContact } from "@/components/FloatingContact";
+import { SocialRail } from "@/components/SocialLinks";
 import { JsonLd } from "@/components/JsonLd";
 import { firm } from "@/data/site";
 import { organizationSchema } from "@/lib/jsonld";
@@ -23,8 +24,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFDFB" },
-    { media: "(prefers-color-scheme: dark)", color: "#171518" },
+    { media: "(prefers-color-scheme: light)", color: "#F9FAF9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A1A1C" },
   ],
 };
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <FloatingContact />
+        <SocialRail />
         <DisclaimerModal />
         <JsonLd data={organizationSchema()} />
       </body>

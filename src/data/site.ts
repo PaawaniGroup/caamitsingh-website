@@ -560,19 +560,42 @@ export type Photo = { src: string; alt: string; caption: string; width: number; 
 const photo = (file: string, alt: string, caption: string, width = 2000, height = 1333): Photo => ({ src: `/images/${file}.jpg`, alt, caption, width, height });
 
 export const photos = {
-  team: photo("team-group", "The team of Singh Amit & Associates seated together on the office terrace", "The team of Singh Amit & Associates"),
-  corridor: photo("office-corridor", "Open-plan office corridor with workstations and indoor plants", "The firm's office"),
-  desk: photo("office-desk", "Two associates reviewing documents at a desk", "Associates reviewing documents"),
-  workstations: photo("office-workstations", "Accounts and compliance workstations in the office", "Accounts and compliance team at work"),
+  team: photo("team-group", "The team of Singh Amit & Associates seated together on the office terrace", "The team of Singh Amit & Associates", 2000, 844),
+  corridor: photo("office-corridor", "Open-plan office corridor with workstations and indoor plants", "The firm's office", 1536, 1024),
+  openOffice: photo("office-open", "Bright open-plan workspace with team members at their workstations", "The open-plan workspace", 1536, 1024),
+  collab: photo("office-collab", "Team members working at their desks in the open-plan office", "Team members at work", 1536, 1024),
+  facade: photo("building-facade", "Front view of the office building of Singh Amit & Associates", "The office building, Roorkee", 1536, 1024),
+  entrance: photo("building-entrance", "Glass entrance and reception of the office", "Office entrance and reception", 1448, 1086),
+  entranceSign: photo("building-ca-india", "Office entrance with the CA India emblem", "Office entrance", 1536, 1024),
+  legalPortrait: photo("legal-portrait", "A member of the legal team at her desk beside shelves of law books", "The legal team at work", 1536, 1024),
+  legalDesk: photo("legal-desk", "A team member at her desk with case files", "Compliance and documentation desk", 1536, 1024),
+  legalWorkstation: photo("legal-workstation", "A member of the legal team working at her workstation", "Legal compliance workstation", 1536, 1024),
+  desk: photo("office-desk", "Two associates reviewing documents at a desk", "Associates reviewing documents", 1536, 1024),
+  workstations: photo("office-workstations", "Accounts and compliance workstations in the office", "Accounts and compliance team at work", 1536, 1024),
   meeting: photo("meeting-room", "CA Amit Singh with team members around the conference table", "Team review meeting"),
   meeting2: photo("meeting-room-2", "Team members taking notes at a meeting in the conference room", "Team members in a working session"),
   training: photo("training-session", "A team member presenting at an internal training session", "Internal training session at the office"),
   diwaliSeated: photo("diwali-team-seated", "Team members seated together at the Diwali celebration", "Diwali celebration with the team"),
   diwaliVenue: photo("diwali-venue", "Terrace venue decorated for the team's Diwali celebration", "Venue for the team's Diwali celebration", 1920, 1080),
   diwaliTeam: photo("diwali-team-2", "Team members standing together at the Diwali celebration", "Team members at the Diwali celebration"),
-  diwaliRangoli: photo("diwali-rangoli", "Flower rangoli with lit diyas at the Diwali celebration", "Rangoli and diyas at the Diwali celebration"),
+  diwaliRangoli: photo("diwali-rangoli", "Flower rangoli with lit diyas at the Diwali celebration", "Rangoli and diyas at the Diwali celebration", 1536, 1024),
   wofa: photo("wofa-signage", "CA Amit Singh standing in front of the WOFA 2.0 backdrop", "CA Amit Singh at WOFA 2.0, organised by the Institute of Chartered Accountants of India"),
   founder: photo("wofa-founder", "CA Amit Singh in front of the WOFA 2.0 signage", "CA Amit Singh at WOFA 2.0"),
+};
+
+/** Social profiles shown in the utility bar, side rail, footer and contact page. */
+export const social = [
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/caamitsingh_/" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61585701170431" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/ca-amit-singh-a53322378/" },
+  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@CA_AmitSinghofficial" },
+] as const;
+
+export const officeGallery = {
+  eyebrow: "Our office",
+  heading: "Where we work",
+  intro: "The firm's office in Roorkee: reception, open-plan workspace and meeting rooms.",
+  items: [photos.facade, photos.entrance, photos.openOffice],
 };
 
 export const lifeAtFirm = {

@@ -93,7 +93,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
               </ul>
             </nav>
 
-            <div className="rounded-sm bg-rose p-6">
+            <div className="rounded-sm bg-mist p-6">
               <h2 className="text-xl">Contact the Office</h2>
               <span className="brass-rule mt-3" aria-hidden="true" />
               <ul className="mt-5 space-y-3 text-[0.95rem]">

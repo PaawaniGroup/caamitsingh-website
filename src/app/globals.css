@@ -4,42 +4,46 @@
 
 /* ---------------------------------------------------------------
    Colour tokens (space-separated RGB so Tailwind opacity works).
-   Pastel direction: warm ivory ground, soft rose / sage / lilac / butter tints for sections,
-   one deep sage "primary" for buttons, charcoal-plum text. No blue. Dark follows the OS setting.
+   Brand palette: Deep Teal #0F434A, Secondary Teal #195257, Warm White #F9FAF9,
+   Soft Grey-Sage #D3DDDA, Light Buttery Yellow #F7E0A7. Dark follows the OS setting.
 ---------------------------------------------------------------- */
 :root {
-  --bg: 255 253 251;            /* #FFFDFB warm ivory */
-  --band: 247 242 236;          /* #F7F2EC sand */
+  --bg: 249 250 249;            /* #F9FAF9 Warm White */
+  --band: 241 244 242;          /* #F1F4F2 */
   --surface: 255 255 255;
-  --rose: 248 231 228;          /* #F8E7E4 blush */
-  --sage: 228 237 228;          /* #E4EDE4 */
-  --lilac: 236 232 245;         /* #ECE8F5 */
-  --butter: 248 240 216;        /* #F8F0D8 */
-  --ink: 47 42 51;              /* #2F2A33 charcoal plum, headings */
-  --body: 92 86 96;             /* #5C5660 */
-  --muted: 110 104 116;         /* #6E6874 secondary text, AA on white and tints */
-  --line: 230 221 214;          /* #E6DDD6 warm hairline */
-  --primary: 62 92 79;          /* #3E5C4F deep sage */
-  --primary-hover: 51 80 68;    /* #335044 */
+  --mist: 233 239 237;          /* #E9EFED light tint of the sage */
+  --sage: 211 221 218;          /* #D3DDDA Soft Grey-Sage */
+  --butter: 247 224 167;        /* #F7E0A7 Light Buttery Yellow */
+  --ink: 15 67 74;              /* #0F434A Deep Teal: headings */
+  --body: 58 80 84;             /* #3A5054 */
+  --muted: 74 96 100;           /* #4A6064 secondary text, AA on white and sage */
+  --line: 211 221 218;          /* #D3DDDA hairlines */
+  --primary: 15 67 74;          /* #0F434A buttons and icon boxes */
+  --primary-hover: 25 82 87;    /* #195257 Secondary Teal */
   --on-primary: 255 255 255;
+  --footer: 15 67 74;           /* utility bar and footer */
+  --on-footer: 249 250 249;
+  --hero-to: 25 82 87;          /* Secondary Teal, end of the hero gradient */
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: 23 21 24;
-    --band: 33 31 34;
-    --surface: 30 28 32;
-    --rose: 46 36 40;
-    --sage: 32 42 37;
-    --lilac: 38 34 48;
-    --butter: 44 41 31;
-    --ink: 243 238 241;
-    --body: 200 193 203;
-    --muted: 176 169 181;
-    --line: 62 57 64;
-    --primary: 169 196 178;
-    --primary-hover: 188 210 196;
-    --on-primary: 23 33 28;
+    --bg: 10 26 28;
+    --band: 15 34 37;
+    --surface: 17 40 43;
+    --mist: 20 44 47;
+    --sage: 26 56 59;
+    --butter: 58 51 30;
+    --ink: 236 244 242;
+    --body: 190 205 202;
+    --muted: 166 184 181;
+    --line: 41 70 73;
+    --primary: 247 224 167;
+    --primary-hover: 251 235 196;
+    --on-primary: 15 67 74;
+    --footer: 8 36 39;
+    --on-footer: 236 244 242;
+    --hero-to: 14 52 56;
     color-scheme: dark;
   }
 }
@@ -66,6 +70,10 @@
   .btn {
     @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm px-6 py-3 text-[0.95rem] font-semibold transition-colors duration-200;
   }
+  /* Teal hero / page headers */
+  .bg-hero { background-image: linear-gradient(135deg, rgb(var(--footer)) 0%, rgb(var(--hero-to)) 100%); }
+  .btn-accent { @apply bg-yellow text-[#0F434A] hover:bg-[#fbe9bd]; }
+  .btn-outline-light { @apply border border-white/60 text-white hover:border-white hover:bg-white/10; }
   .btn-primary { @apply bg-primary text-on-primary hover:bg-primary-hover; }
   .btn-outline { @apply border border-ink/30 text-ink hover:border-ink; }
   /* underline-slide for nav links */

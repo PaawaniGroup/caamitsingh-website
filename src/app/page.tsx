@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarDays, Handshake, Scale, Users } from "lucide-react";
 import { Counter } from "@/components/Counter";
 import { CtaBand, SectionHeading, ServiceCard } from "@/components/Blocks";
 import { CaptionedPhoto, Photo } from "@/components/Photo";
@@ -15,40 +15,48 @@ export const metadata = pageMeta(
   { absolute: true },
 );
 
+const statIcons = [CalendarDays, Users, Scale, Handshake];
+
 export default function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-rose">
-        <div className="container grid items-center gap-10 pb-14 pt-14 md:pb-20 md:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <div>
-            <p className="eyebrow hero-in">{home.hero.eyebrow}</p>
-            <h1 className="hero-in-2 mt-5 text-4xl sm:text-5xl">{home.hero.title}</h1>
-            <span className="brass-rule mt-6" aria-hidden="true" />
-            <p className="hero-in-3 mt-6 max-w-2xl text-lg text-muted">{home.hero.sub}</p>
-            <div className="hero-in-3 mt-9 flex flex-wrap gap-4">
-              <Link href="/services" className="btn btn-primary">Explore Services</Link>
-              <Link href="/contact" className="btn btn-outline">Book a Consultation</Link>
+      <section>
+        <div className="bg-hero text-white">
+          <div className="container grid items-center gap-10 pb-20 pt-12 md:pb-24 md:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+            <div>
+              <p className="eyebrow !text-white hero-in">{home.hero.eyebrow}</p>
+              <span className="brass-rule mt-3" aria-hidden="true" />
+              <h1 className="hero-in-2 mt-6 text-4xl !text-white sm:text-5xl">{home.hero.title}</h1>
+              <p className="hero-in-3 mt-6 max-w-2xl text-lg text-white/85">{home.hero.sub}</p>
+              <div className="hero-in-3 mt-9 flex flex-wrap gap-4">
+                <Link href="/services" className="btn btn-accent">Explore Services <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                <Link href="/contact" className="btn btn-outline-light">Book a Consultation</Link>
+              </div>
             </div>
-          </div>
-          <div className="hero-in-3">
-            <Photo photo={photos.corridor} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 40vw, 100vw" priority />
+            <div className="hero-in-3">
+              <Photo photo={photos.corridor} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 40vw, 100vw" priority className="!rounded-2xl !border-yellow/70" />
+            </div>
           </div>
         </div>
 
-        {/* Facts band */}
-        <dl aria-label="The firm at a glance" className="border-t border-ink/10 bg-sage">
-          <div className="container grid grid-cols-2 md:grid-cols-4">
-            {home.stats.map((st, i) => (
-              <div key={st.label} className={`flex flex-col px-4 py-7 text-center md:py-9 ${i % 2 === 1 ? "border-l border-ink/10" : ""} ${i > 0 ? "md:border-l md:border-ink/10" : ""} ${i > 1 ? "border-t border-ink/10 md:border-t-0" : ""}`}>
-                <dd className="order-1 font-display text-3xl font-semibold text-ink md:text-4xl">
-                  {st.value !== undefined ? <Counter to={st.value} suffix={st.suffix} /> : <span className="text-xl md:text-2xl">{st.text}</span>}
-                </dd>
-                <dt className="order-2 mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-body">{st.label}</dt>
-              </div>
-            ))}
-          </div>
-        </dl>
+        {/* Facts band: overlaps the hero's bottom edge */}
+        <div className="container relative z-10 -mt-12">
+          <dl aria-label="The firm at a glance" className="grid grid-cols-2 rounded-2xl border border-line bg-surface md:grid-cols-4">
+            {home.stats.map((st, i) => {
+              const StatIcon = statIcons[i];
+              return (
+                <div key={st.label} className={`flex flex-col gap-1 px-5 py-6 md:px-7 md:py-7 ${i % 2 === 1 ? "border-l border-line" : ""} ${i > 0 ? "md:border-l md:border-line" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""}`}>
+                  <dd className="order-1 flex items-center gap-3 font-display text-3xl font-semibold text-ink md:text-4xl">
+                    <StatIcon className="h-6 w-6 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
+                    {st.value !== undefined ? <Counter to={st.value} suffix={st.suffix} /> : <span className="text-lg md:text-xl">{st.text}</span>}
+                  </dd>
+                  <dt className="order-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted">{st.label}</dt>
+                </div>
+              );
+            })}
+          </dl>
+        </div>
       </section>
 
       {/* ABOUT PREVIEW */}
@@ -67,7 +75,7 @@ export default function HomePage() {
       </section>
 
       {/* SERVICES GRID */}
-      <section className="section bg-lilac">
+      <section className="section bg-mist">
         <div className="container">
           <Reveal>
             <SectionHeading center eyebrow="Practice areas" title="Our Professional Services" intro="Financial, taxation, legal and business advisory solutions from one multidisciplinary team." />

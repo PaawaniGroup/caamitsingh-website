@@ -3,7 +3,7 @@ import { CaptionedPhoto, Photo } from "@/components/Photo";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
-import { about, firm, lifeAtFirm, photos } from "@/data/site";
+import { about, firm, lifeAtFirm, officeGallery, photos } from "@/data/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -58,7 +58,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="life-at-the-firm" className="section">
+      <section id="our-office" className="section">
+        <div className="container">
+          <Reveal><SectionHeading eyebrow={officeGallery.eyebrow} title={officeGallery.heading} intro={officeGallery.intro} /></Reveal>
+          <div className="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-3">
+            {officeGallery.items.map((p, i) => (
+              <Reveal key={p.src} delay={i * 80}>
+                <CaptionedPhoto photo={p} ratio="aspect-[4/3]" sizes="(min-width: 768px) 33vw, 100vw" />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="life-at-the-firm" className="section bg-band">
         <div className="container">
           <Reveal><SectionHeading eyebrow={lifeAtFirm.eyebrow} title={lifeAtFirm.heading} intro={lifeAtFirm.intro} /></Reveal>
           <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -71,7 +84,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section bg-band">
+      <section className="section">
         <div className="container">
           <Reveal><SectionHeading center eyebrow="What guides us" title="Our Values" /></Reveal>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
