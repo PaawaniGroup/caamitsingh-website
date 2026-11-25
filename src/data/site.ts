@@ -38,7 +38,7 @@ export const contact = {
     { days: "Sunday", time: "Closed" }, // PLACEHOLDER
   ],
   /** Office pin: the firm's Google Maps listing ("CA Amit Singh"). Coordinates from the shared link. */
-  mapEmbedUrl: "https://www.google.com/maps?q=CA%20Amit%20Singh&ll=29.8605196,77.8813485&z=17&output=embed",
+  mapEmbedUrl: "https://www.google.com/maps/embed?origin=mfe&pb=!1m12!1m8!1m3!1d3460.1300683463242!2d77.8813485!3d29.8605196!3m2!1i1024!2i768!4f13.1!2m1!1sCA+Amit+Singh!6i17",
   mapLinkUrl: "https://maps.app.goo.gl/HgCVZ3WKPvNxJQwC9",
   /** Optional: a form endpoint (e.g. Formspree). When empty the form opens the visitor's email app. */
   formEndpoint: process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT ?? "",
@@ -52,6 +52,7 @@ export const navLinks = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services", mega: true },
   { label: "Team", href: "/team" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -604,3 +605,108 @@ export const lifeAtFirm = {
   intro: "The workplace, internal training sessions, professional events and team celebrations at Singh Amit & Associates.",
   items: [photos.wofa, photos.training, photos.diwaliSeated, photos.diwaliVenue, photos.diwaliTeam, photos.diwaliRangoli],
 };
+
+// ---------------------------------------------------------------------------
+// Gallery page (files in /public/images/gallery). Captions state only what is visible.
+// Photos of staff and events: confirm consent before launch.
+// ---------------------------------------------------------------------------
+export type GalleryItem = { file: string; width: number; height: number; caption: string };
+export type GalleryGroup = { id: string; title: string; intro: string; items: GalleryItem[] };
+
+export const galleryIntro = {
+  heading: "Gallery",
+  subheading: "Events, training sessions, celebrations and our workspace",
+};
+
+export const gallery: GalleryGroup[] = [
+  {
+    id: "wofa",
+    title: "WOFA 2.0",
+    intro: "Professional events and exhibitions.",
+    items: [
+      { file: "wofa-01.jpg", width: 1500, height: 1000, caption: "CA Amit Singh at WOFA 2.0" },
+      { file: "wofa-02.jpg", width: 1500, height: 1000, caption: "CA Amit Singh at WOFA 2.0, organised by the Institute of Chartered Accountants of India" },
+      { file: "wofa-03.jpg", width: 1000, height: 1500, caption: "CA Amit Singh with fellow delegates at WOFA 2.0" },
+      { file: "wofa-04.jpg", width: 1500, height: 1000, caption: "CA Amit Singh with a fellow delegate at the WOFA 2.0 exhibition" },
+      { file: "wofa-05.jpg", width: 1002, height: 1500, caption: "CA Amit Singh at the WOFA 2.0 exhibition" },
+    ],
+  },
+  {
+    id: "diwali",
+    title: "Diwali Celebration",
+    intro: "The team's Diwali celebration.",
+    items: [
+      { file: "diwali-01.jpg", width: 1500, height: 844, caption: "Venue decorated for the team's Diwali celebration" },
+      { file: "diwali-02.jpg", width: 1500, height: 844, caption: "Seating arrangement at the Diwali celebration" },
+      { file: "diwali-03.jpg", width: 1000, height: 1500, caption: "Prize presentation at the Diwali celebration" },
+      { file: "diwali-04.jpg", width: 1117, height: 1408, caption: "Gift presentation at the Diwali celebration" },
+      { file: "diwali-05.jpg", width: 1500, height: 1000, caption: "The team seated together at the Diwali celebration" },
+      { file: "diwali-06.jpg", width: 1500, height: 1000, caption: "Team members at the Diwali celebration" },
+      { file: "diwali-07.jpg", width: 1500, height: 1000, caption: "Team members at the Diwali celebration" },
+      { file: "diwali-08.jpg", width: 1122, height: 1402, caption: "Award presentation at the Diwali celebration" },
+      { file: "diwali-09.jpg", width: 1117, height: 1408, caption: "Gift presentation on stage" },
+      { file: "diwali-10.jpg", width: 1000, height: 1500, caption: "Festive table arrangement" },
+      { file: "diwali-11.jpg", width: 1500, height: 1000, caption: "Rangoli and diyas at the Diwali celebration" },
+      { file: "diwali-12.jpg", width: 1000, height: 1500, caption: "Team members on stage at the Diwali celebration" },
+    ],
+  },
+  {
+    id: "meetings",
+    title: "Meetings & Training",
+    intro: "Team meetings and internal training sessions.",
+    items: [
+      { file: "meetings-01.jpg", width: 1500, height: 1000, caption: "Team meeting in the conference room" },
+      { file: "meetings-02.jpg", width: 1500, height: 1000, caption: "Team meeting in the conference room" },
+      { file: "meetings-03.jpg", width: 1000, height: 1500, caption: "Training session at the office" },
+      { file: "meetings-04.jpg", width: 1500, height: 1000, caption: "Internal training session on tax thresholds" },
+      { file: "meetings-05.jpg", width: 1000, height: 1500, caption: "Training session at the office" },
+      { file: "meetings-06.jpg", width: 1000, height: 1500, caption: "Training session at the office" },
+      { file: "meetings-07.jpg", width: 1500, height: 1000, caption: "Team meeting in the conference room" },
+    ],
+  },
+  {
+    id: "milestones",
+    title: "Milestones",
+    intro: "Celebrations of social-media milestones with the team.",
+    items: [
+      { file: "milestones-01.jpg", width: 1000, height: 1500, caption: "Celebrating 100K Instagram followers" },
+      { file: "milestones-02.jpg", width: 1500, height: 1000, caption: "Team celebrating 10K Instagram followers" },
+      { file: "milestones-03.jpg", width: 1000, height: 1500, caption: "Celebrating 100K Instagram followers" },
+      { file: "milestones-04.jpg", width: 1000, height: 1500, caption: "Celebrating 10K Instagram followers" },
+      { file: "milestones-05.jpg", width: 1500, height: 1000, caption: "Team celebrating 100K Instagram followers" },
+      { file: "milestones-06.jpg", width: 1000, height: 1500, caption: "Celebrating 10K Instagram followers" },
+    ],
+  },
+  {
+    id: "office",
+    title: "Our Workspace",
+    intro: "The workspace of the firm and its legal team.",
+    items: [
+      { file: "office-01.jpg", width: 1500, height: 1000, caption: "Accounts and compliance workstations" },
+      { file: "office-02.jpg", width: 1500, height: 1000, caption: "Open-plan workspace" },
+      { file: "office-03.jpg", width: 1500, height: 1000, caption: "Team members at work" },
+      { file: "office-04.jpg", width: 1500, height: 1000, caption: "Associates reviewing documents" },
+      { file: "office-05.jpg", width: 1500, height: 1000, caption: "Office corridor" },
+      { file: "office-06.jpg", width: 1500, height: 1000, caption: "Open-plan workspace" },
+      { file: "office-07.jpg", width: 1500, height: 1000, caption: "Office corridor" },
+      { file: "office-08.jpg", width: 1500, height: 1000, caption: "Team member at her desk" },
+      { file: "office-09.jpg", width: 1500, height: 1000, caption: "Legal team member at her desk" },
+      { file: "office-10.jpg", width: 1500, height: 1000, caption: "Open-plan workspace" },
+      { file: "office-11.jpg", width: 1500, height: 1000, caption: "Open-plan workspace" },
+      { file: "office-12.jpg", width: 1500, height: 1000, caption: "Legal team member at her desk" },
+      { file: "office-13.jpg", width: 1500, height: 1000, caption: "Legal team member at her workstation" },
+    ],
+  },
+  {
+    id: "building",
+    title: "Our Building",
+    intro: "The firm's office building and entrance in Roorkee.",
+    items: [
+      { file: "building-01.jpg", width: 1500, height: 1000, caption: "Office entrance" },
+      { file: "building-02.jpg", width: 1000, height: 1500, caption: "Office building facade" },
+      { file: "building-03.jpg", width: 1000, height: 1500, caption: "Office building facade" },
+      { file: "building-04.jpg", width: 1448, height: 1086, caption: "Glass entrance and reception" },
+      { file: "building-05.jpg", width: 1500, height: 1000, caption: "The office building, Roorkee" },
+    ],
+  },
+];
