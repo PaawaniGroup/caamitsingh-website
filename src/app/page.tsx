@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Handshake, Scale, Users } from "lucide-react";
 import { Counter } from "@/components/Counter";
 import { CtaBand, SectionHeading, ServiceCard } from "@/components/Blocks";
+import { HeroFrame } from "@/components/HeroFrame";
 import { CaptionedPhoto, Photo } from "@/components/Photo";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
@@ -35,7 +36,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="hero-in-3">
-              <Photo photo={photos.corridor} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 40vw, 100vw" priority className="!rounded-2xl !border-yellow/70" />
+              <HeroFrame photo={photos.corridor} />
             </div>
           </div>
         </div>
