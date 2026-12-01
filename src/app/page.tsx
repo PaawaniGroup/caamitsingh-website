@@ -24,7 +24,7 @@ export default function HomePage() {
       {/* HERO */}
       <section>
         <div className="bg-hero text-white">
-          <div className="container grid items-center gap-10 pb-20 pt-12 md:pb-24 md:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div className="container grid items-center gap-10 pb-24 pt-10 md:pb-28 md:pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
             <div>
               <p className="eyebrow !text-white hero-in">{home.hero.eyebrow}</p>
               <span className="brass-rule mt-3" aria-hidden="true" />
@@ -41,9 +41,35 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Facts band: overlaps the hero's bottom edge */}
-        <div className="container relative z-10 -mt-12">
-          <dl aria-label="The firm at a glance" className="grid grid-cols-2 rounded-2xl border border-line bg-surface md:grid-cols-4">
+        {/* Practice areas: visible the moment the page opens, overlapping the hero's bottom edge */}
+        <div className="container relative z-10 -mt-14">
+          <nav aria-label="Our practice areas">
+            <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+              {services.map((sv) => (
+                <li key={sv.slug}>
+                  <Link
+                    href={`/services/${sv.slug}`}
+                    className="group flex h-full flex-col gap-3 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-primary md:p-5"
+                  >
+                    <span className="flex h-11 w-11 items-center justify-center rounded-sm bg-primary text-on-primary">
+                      <Icon name={sv.icon} className="h-5 w-5" strokeWidth={1.5} />
+                    </span>
+                    <span className="font-display text-[1.02rem] font-semibold leading-snug text-ink">{sv.shortTitle}</span>
+                    <span className="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                      {sv.subServices.length} services <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </section>
+
+      {/* FACTS */}
+      <section aria-label="The firm at a glance" className="pt-10">
+        <div className="container">
+          <dl className="grid grid-cols-2 rounded-2xl border border-line bg-band md:grid-cols-4">
             {home.stats.map((st, i) => {
               const StatIcon = statIcons[i];
               return (

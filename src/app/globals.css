@@ -49,7 +49,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 9rem; }
   body {
     @apply bg-bg text-body font-sans antialiased;
     font-size: 1.0625rem;

@@ -50,7 +50,7 @@ export const contact = {
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Services", href: "/services", mega: true },
+  { label: "Services", href: "/services" },
   { label: "Team", href: "/team" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
