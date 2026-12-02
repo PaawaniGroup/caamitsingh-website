@@ -158,7 +158,7 @@ export default function HomePage() {
       <section className="section bg-sage">
         <div className="container grid items-center gap-12 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-20">
           <Reveal>
-            <Photo photo={photos.founder} ratio="aspect-[4/5]" sizes="(min-width: 1024px) 380px, 90vw" position="0% center" className="mx-auto w-full max-w-sm" />
+            <Photo photo={photos.founder} ratio="aspect-[4/5]" sizes="(min-width: 1024px) 380px, 90vw" position="50% 30%" className="mx-auto w-full max-w-sm" />
           </Reveal>
           <Reveal delay={100}>
             <p className="eyebrow">Founder &amp; Managing Partner</p>

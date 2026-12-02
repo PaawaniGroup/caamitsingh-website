@@ -28,7 +28,7 @@ export default function FounderPage() {
         <div className="container grid gap-12 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-20">
           <Reveal>
             <div className="lg:sticky lg:top-28">
-              <Photo photo={photos.founder} ratio="aspect-[4/5]" sizes="(min-width: 1024px) 380px, 100vw" position="0% center" priority className="w-full" />
+              <Photo photo={photos.founder} ratio="aspect-[4/5]" sizes="(min-width: 1024px) 380px, 100vw" position="50% 30%" priority className="w-full" />
               <h2 className="mt-6 text-3xl">{founder.name}</h2>
               <p className="mt-1 text-[0.95rem]">Founder &amp; Managing Partner</p>
               <ul className="mt-4 flex flex-wrap gap-2" aria-label="Credentials">

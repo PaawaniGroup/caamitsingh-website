@@ -374,6 +374,7 @@ export const teamGroups: TeamGroup[] = [
         credentials: "FCA, LL.B.",
         role: "Founder & Managing Partner",
         bio: "CA Amit Singh is the Founder and Managing Partner of Singh Amit & Associates, bringing over 13 years of professional experience in audit and assurance, taxation, corporate law, financial consultancy, and business advisory. An ICAI Gold Medalist and Law Graduate, he leads the firm's professional engagements with a strong focus on quality, integrity, and client relationships.",
+        photo: "/images/team-amit-singh.jpg",
       },
       {
         name: "CA Bhanupriya Arora",
@@ -587,7 +588,8 @@ export const photos = {
   diwaliTeam: photo("diwali-team-2", "Team members standing together at the Diwali celebration", "Team members at the Diwali celebration"),
   diwaliRangoli: photo("diwali-rangoli", "Flower rangoli with lit diyas at the Diwali celebration", "Rangoli and diyas at the Diwali celebration", 1536, 1024),
   wofa: photo("wofa-signage", "CA Amit Singh standing in front of the WOFA 2.0 backdrop", "CA Amit Singh at WOFA 2.0, organised by the Institute of Chartered Accountants of India"),
-  founder: photo("wofa-founder", "CA Amit Singh in front of the WOFA 2.0 signage", "CA Amit Singh at WOFA 2.0"),
+  founder: photo("founder-amit-singh", "Portrait of CA Amit Singh, Founder and Managing Partner", "CA Amit Singh, Founder and Managing Partner", 1000, 1250),
+  founderEvent: photo("wofa-founder", "CA Amit Singh in front of the WOFA 2.0 signage", "CA Amit Singh at WOFA 2.0"),
 };
 
 /** Social profiles shown in the utility bar, side rail, footer and contact page. */
