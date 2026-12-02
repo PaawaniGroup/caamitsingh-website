@@ -350,6 +350,8 @@ export type TeamMember = {
   credentials: string;
   role: string;
   bio: string;
+  /** Optional portrait in /public/images. Without one the card shows initials. */
+  photo?: string;
 };
 export type TeamGroup = { id: string; title: string; icon: string; blurb: string; members: TeamMember[] };
 
@@ -408,6 +410,7 @@ export const teamGroups: TeamGroup[] = [
         credentials: "CS, LL.B.",
         role: "Company Secretary",
         bio: "CS Monika Bhandari is an experienced Company Secretary and Law Graduate with over eight years of professional experience in corporate governance, company law, and regulatory compliance. Her expertise includes ROC filings, corporate restructuring, legal documentation, secretarial compliance, and applicable SEBI regulations.",
+        photo: "/images/team-monika-bhandari.jpg",
       },
       {
         name: "CS Arpita",
@@ -430,6 +433,7 @@ export const teamGroups: TeamGroup[] = [
         credentials: "Advocate",
         role: "GST & Indirect Taxation",
         bio: "Advocate Mayank Pal specialises in Goods and Services Tax matters, including GST registration, return filing, assessments, departmental notices, input tax credit disputes, and tax litigation. He also advises on GST implications relating to supply-chain and cross-border transactions.",
+        photo: "/images/team-mayank-pal.jpg",
       },
       {
         name: "Advocate Aditi Prasad",
