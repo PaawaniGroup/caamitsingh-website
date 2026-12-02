@@ -444,6 +444,7 @@ export const teamGroups: TeamGroup[] = [
         credentials: "Advocate",
         role: "Legal Compliance & Taxation",
         bio: "Advocate Aditi Prasad works in legal compliance and taxation, assisting clients with GST-related matters, regulatory filings, assessments, audits, and departmental proceedings. Her practice also includes legal research, documentation, and compliance support.",
+        photo: "/images/team-aditi-prasad.jpg",
       },
       {
         name: "Advocate Geetika Sachdeva",
