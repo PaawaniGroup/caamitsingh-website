@@ -388,6 +388,7 @@ export const teamGroups: TeamGroup[] = [
         credentials: "FCA",
         role: "Partner – Taxation & Financial Advisory",
         bio: "CA Shobhit Gupta is a Fellow Chartered Accountant with professional experience in taxation, financial management, accounting, and regulatory compliance. He provides financial and compliance advisory services, supporting businesses and organisations in maintaining sound financial practices and fulfilling statutory obligations.",
+        photo: "/images/team-shobhit-gupta.jpg",
       },
       {
         name: "CA Muskan",
@@ -395,6 +396,7 @@ export const teamGroups: TeamGroup[] = [
         credentials: "ACA",
         role: "Chartered Accountant",
         bio: "CA Muskan is a qualified Chartered Accountant specialising in accounting, taxation, financial reporting, and regulatory compliance. She contributes to financial statement preparation, financial analysis, and statutory compliance, supporting accurate reporting and effective financial management.",
+        photo: "/images/team-muskan.jpg",
       },
     ],
   },
