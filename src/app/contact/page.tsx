@@ -1,4 +1,5 @@
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { ContactForm } from "@/components/ContactForm";
 import { OfficeMap } from "@/components/OfficeMap";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -63,7 +64,7 @@ export default function ContactPage() {
               rel="noopener noreferrer"
               className="btn btn-outline w-full"
             >
-              <MessageCircle className="h-5 w-5" aria-hidden="true" /> Message on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+              <WhatsAppIcon className="h-5 w-5" /> Message on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
             </a>
 
             <div className="card flex flex-wrap items-center justify-between gap-4 p-6">
