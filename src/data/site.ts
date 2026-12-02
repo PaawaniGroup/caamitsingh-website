@@ -595,8 +595,8 @@ export const social = [
 export const officeGallery = {
   eyebrow: "Our office",
   heading: "Where we work",
-  intro: "The firm's office in Roorkee: reception, open-plan workspace and meeting rooms.",
-  items: [photos.facade, photos.entrance, photos.openOffice],
+  intro: "The firm's office in Roorkee: reception, open-plan workspace and the legal team's desks.",
+  items: [photos.facade, photos.entrance, photos.openOffice, photos.legalPortrait, photos.legalWorkstation, photos.collab],
 };
 
 export const lifeAtFirm = {

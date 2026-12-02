@@ -52,12 +52,6 @@ export default function TeamPage() {
               <h2 className="text-3xl">{g.title}</h2>
               <span className="brass-rule mt-4" aria-hidden="true" />
             </Reveal>
-            {g.id === "legal-professionals" && (
-              <div className="mt-8 grid gap-6 sm:grid-cols-2">
-                <Photo photo={photos.legalPortrait} ratio="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" />
-                <Photo photo={photos.legalWorkstation} ratio="aspect-[3/2]" sizes="(min-width: 640px) 50vw, 100vw" />
-              </div>
-            )}
             <ul className="mt-10 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {g.members.map((m, i) => (
                 <Reveal key={m.name} as="li" delay={(i % 3) * 80} className="h-full">
