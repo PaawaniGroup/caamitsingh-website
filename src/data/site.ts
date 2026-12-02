@@ -66,8 +66,8 @@ export const legalLinks = [
 // ---------------------------------------------------------------------------
 export const home = {
   hero: {
-    eyebrow: "Chartered Accountants & Legal Advisors",
-    title: "Chartered Accountants & Legal Advisors in Roorkee",
+    eyebrow: "Singh Amit & Associates",
+    title: "Chartered Accountants in Roorkee",
     sub: "Audit, taxation, GST, corporate law and compliance under one roof, delivered by a multidisciplinary team of Chartered Accountants, Company Secretaries and Advocates.",
   },
   stats: [
