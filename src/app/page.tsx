@@ -12,7 +12,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "Chartered Accountant in Roorkee | Singh Amit & Associates",
-  "Chartered Accountants & Legal Advisors in Roorkee, Uttarakhand: audit, income tax, GST, company registration, ROC compliance and business advisory under one roof.",
+  "Chartered Accountants in Roorkee, Uttarakhand: audit, income tax, GST, company registration, ROC compliance and business advisory under one roof.",
   "/",
   { absolute: true },
 );

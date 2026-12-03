@@ -13,7 +13,7 @@
 // ---------------------------------------------------------------------------
 export const firm = {
   name: "Singh Amit & Associates",
-  tagline: "Chartered Accountants & Legal Advisors",
+  tagline: "Chartered Accountants",
   signature: "Your Trust. Our Expertise. Your Growth.",
   city: "Roorkee",
   region: "Uttarakhand",
@@ -106,7 +106,7 @@ export const home = {
 // ---------------------------------------------------------------------------
 export const about = {
   heading: "About Us",
-  subheading: "Singh Amit & Associates | Chartered Accountants & Legal Advisors",
+  subheading: "Singh Amit & Associates | Chartered Accountants",
   paragraphs: [
     "Singh Amit & Associates is a professionally established Chartered Accountancy firm in Roorkee, Uttarakhand, offering comprehensive financial, taxation, auditing, accounting, and business advisory services to individuals, businesses, corporate entities, and institutions. With a strong commitment to integrity, professional excellence, and client satisfaction, we provide reliable and practical solutions tailored to the evolving needs of our clients.",
     "Under the leadership of CA Amit Singh (FCA, LL.B., ICAI Gold Medalist), who brings over 13 years of professional experience, our firm has developed expertise in audit and assurance, Income Tax consultancy, GST compliance, corporate taxation, accounting, company registration, regulatory compliance, and financial advisory services.",
@@ -116,7 +116,7 @@ export const about = {
   /** "At a glance" fact list: only facts stated in the firm's content. */
   facts: [
     { label: "Firm", value: "Singh Amit & Associates" },
-    { label: "Profession", value: "Chartered Accountants & Legal Advisors" },
+    { label: "Profession", value: "Chartered Accountants" },
     { label: "Location", value: "Roorkee, Uttarakhand" },
     { label: "Serving", value: "Uttarakhand and neighbouring regions" },
     { label: "Founder & Managing Partner", value: "CA Amit Singh, FCA, LL.B." },
@@ -473,7 +473,7 @@ export const disclaimer = {
   modalIntro:
     "Please read the following before proceeding. By clicking “I Agree”, you acknowledge and confirm that:",
   points: [
-    "This website is intended solely to provide information about Singh Amit & Associates, Chartered Accountants & Legal Advisors. It is not advertising, and it is not a solicitation, invitation or inducement of any kind to seek or obtain professional work.",
+    "This website is intended solely to provide information about Singh Amit & Associates, Chartered Accountants. It is not advertising, and it is not a solicitation, invitation or inducement of any kind to seek or obtain professional work.",
     "You are seeking information about the firm of your own accord, and there has been no solicitation of any kind by the firm or any of its members.",
     "Any information obtained or material accessed on this website is at your own volition. Its transmission, receipt or use does not create a professional-client relationship.",
     "The content of this website is general in nature and is not professional, legal or tax advice. You should obtain advice specific to your circumstances before acting on any information.",
@@ -482,7 +482,7 @@ export const disclaimer = {
     {
       heading: "Purpose of this website",
       paragraphs: [
-        "This website is intended solely to provide information about Singh Amit & Associates, Chartered Accountants & Legal Advisors, Roorkee, Uttarakhand. It is not intended to be, and must not be construed as, advertising or a solicitation or invitation of any kind to seek professional work.",
+        "This website is intended solely to provide information about Singh Amit & Associates, Chartered Accountants, Roorkee, Uttarakhand. It is not intended to be, and must not be construed as, advertising or a solicitation or invitation of any kind to seek professional work.",
       ],
     },
     {

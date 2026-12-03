@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "Contact Singh Amit & Associates | Chartered Accountant in Roorkee",
-  "Contact details, office hours and enquiry form for Singh Amit & Associates, Chartered Accountants & Legal Advisors in Roorkee, Uttarakhand.",
+  "Contact details, office hours and enquiry form for Singh Amit & Associates, Chartered Accountants in Roorkee, Uttarakhand.",
   "/contact",
 );
 
