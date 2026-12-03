@@ -568,20 +568,44 @@ export const privacy = {
 export type Photo = { src: string; alt: string; caption: string; width: number; height: number };
 const photo = (file: string, alt: string, caption: string, width = 2000, height = 1333): Photo => ({ src: `/images/${file}.jpg`, alt, caption, width, height });
 
+/** Office photographs (edited set) used on the Home carousel, About page and Gallery. */
+export const officePhotos: Photo[] = [
+  photo("gallery/office-01", "Open-plan workspace with team members at their desks", "Open-plan workspace", 1536, 1024),
+  photo("gallery/office-02", "Team members at their workstations in the open-plan office", "Accounts and compliance workstations", 1536, 1024),
+  photo("gallery/office-03", "Team members working at the workstations", "Team members at work", 1536, 1024),
+  photo("gallery/office-04", "Team members at their desks in the open-plan office", "Team members at work", 1536, 1024),
+  photo("gallery/office-05", "Team members at their desks beside the filing cabinets", "Team members at their desks", 1536, 1024),
+  photo("gallery/office-06", "Team member working at her workstation beside indoor plants", "Workstation with indoor plants", 1536, 1024),
+  photo("gallery/office-07", "Rows of workstations with team members at their computers", "Workstations", 1536, 1024),
+  photo("gallery/office-08", "Two team members at a desk in a cabin", "Team members in a cabin", 1536, 1024),
+  photo("gallery/office-09", "A team member working on her laptop at her desk", "Team member at her desk", 1536, 1024),
+  photo("gallery/office-10", "Two associates reviewing documents at a desk", "Associates reviewing documents", 1536, 1024),
+  photo("gallery/office-11", "Workspace with indoor plants and desks", "Workspace with indoor plants", 1536, 1024),
+  photo("gallery/office-12", "Office corridor lined with indoor plants", "Office corridor", 1536, 1024),
+  photo("gallery/office-13", "A member of the legal team working at her workstation", "Legal team member at her workstation", 1536, 1024),
+  photo("gallery/office-14", "A member of the legal team at her desk beside shelves of law books", "Legal team member at her desk", 1536, 1024),
+  photo("gallery/office-15", "Open-plan workspace with team members at their desks", "Open-plan workspace", 1536, 1024),
+  photo("gallery/office-16", "A team member at her desk with files and figurines", "Team member at her desk", 1536, 1024),
+  photo("gallery/office-17", "Office corridor with desks and indoor plants", "Office corridor", 1536, 1024),
+  photo("gallery/office-18", "Workspace with team members at their workstations", "Workspace of the legal team", 1536, 1024),
+  photo("gallery/office-19", "Prayer corner with a Ganesha idol at the office", "Prayer corner at the office", 1536, 1024),
+];
+
 export const photos = {
   team: photo("team-group", "The team of Singh Amit & Associates seated together on the office terrace", "The team of Singh Amit & Associates", 2000, 844),
   corridor: photo("office-corridor", "Open-plan office corridor with workstations and indoor plants", "The firm's office", 1536, 1024),
   openOffice: photo("office-open", "Bright open-plan workspace with team members at their workstations", "The open-plan workspace", 1536, 1024),
   collab: photo("office-collab", "Team members working at their desks in the open-plan office", "Team members at work", 1536, 1024),
+  facadeZoom: photo("building-facade-zoom", "Front view of the office building of Singh Amit & Associates", "The office building, Roorkee", 1200, 900),
   facade: photo("building-facade", "Front view of the office building of Singh Amit & Associates", "The office building, Roorkee", 1536, 1024),
   entrance: photo("building-entrance", "Glass entrance and reception of the office", "Office entrance and reception", 1448, 1086),
   entranceSign: photo("building-ca-india", "Office entrance with the CA India emblem", "Office entrance", 1536, 1024),
   legalPortrait: photo("legal-portrait", "A member of the legal team at her desk beside shelves of law books", "The legal team at work", 1536, 1024),
   legalDesk: photo("legal-desk", "A team member at her desk with case files", "Compliance and documentation desk", 1536, 1024),
   legalWorkstation: photo("legal-workstation", "A member of the legal team working at her workstation", "Legal compliance workstation", 1536, 1024),
-  desk: photo("office-desk", "Two associates reviewing documents at a desk", "Associates reviewing documents", 1536, 1024),
+  desk: photo("gallery/office-10", "Two associates reviewing documents at a desk", "Associates reviewing documents", 1536, 1024),
   workstations: photo("office-workstations", "Accounts and compliance workstations in the office", "Accounts and compliance team at work", 1536, 1024),
-  meeting: photo("meeting-room", "CA Amit Singh with team members around the conference table", "Team review meeting"),
+  meeting: photo("gallery/meetings-03", "Team members taking notes at a meeting in the conference room", "Team working session", 1500, 1000),
   meeting2: photo("meeting-room-2", "Team members taking notes at a meeting in the conference room", "Team members in a working session"),
   training: photo("training-session", "A team member presenting at an internal training session", "Internal training session at the office"),
   diwaliSeated: photo("diwali-team-seated", "Team members seated together at the Diwali celebration", "Diwali celebration with the team"),
@@ -604,8 +628,8 @@ export const social = [
 export const officeGallery = {
   eyebrow: "Our office",
   heading: "Where we work",
-  intro: "The firm's office in Roorkee: reception, open-plan workspace and the legal team's desks.",
-  items: [photos.facade, photos.entrance, photos.openOffice, photos.legalPortrait, photos.legalWorkstation, photos.collab],
+  intro: "The firm's office in Roorkee: reception, open-plan workstations, corridors and the legal team's desks.",
+  items: [photos.facade, photos.entrance, ...officePhotos.slice(0, 16)],
 };
 
 export const lifeAtFirm = {
@@ -666,11 +690,12 @@ export const gallery: GalleryGroup[] = [
     items: [
       { file: "meetings-01.jpg", width: 1500, height: 1000, caption: "Team meeting in the conference room" },
       { file: "meetings-02.jpg", width: 1500, height: 1000, caption: "Team meeting in the conference room" },
-      { file: "meetings-03.jpg", width: 1000, height: 1500, caption: "Training session at the office" },
-      { file: "meetings-04.jpg", width: 1500, height: 1000, caption: "Internal training session on tax thresholds" },
-      { file: "meetings-05.jpg", width: 1000, height: 1500, caption: "Training session at the office" },
+      { file: "meetings-03.jpg", width: 1500, height: 1000, caption: "Team meeting in the conference room" },
+      { file: "meetings-04.jpg", width: 1500, height: 1000, caption: "Team working session in the conference room" },
+      { file: "meetings-05.jpg", width: 1500, height: 1000, caption: "Internal training session on tax thresholds" },
       { file: "meetings-06.jpg", width: 1000, height: 1500, caption: "Training session at the office" },
-      { file: "meetings-07.jpg", width: 1500, height: 1000, caption: "Team meeting in the conference room" },
+      { file: "meetings-07.jpg", width: 1000, height: 1500, caption: "Training session at the office" },
+      { file: "meetings-08.jpg", width: 1000, height: 1500, caption: "Training session at the office" },
     ],
   },
   {
@@ -690,21 +715,7 @@ export const gallery: GalleryGroup[] = [
     id: "office",
     title: "Our Workspace",
     intro: "The workspace of the firm and its legal team.",
-    items: [
-      { file: "office-01.jpg", width: 1500, height: 1000, caption: "Accounts and compliance workstations" },
-      { file: "office-02.jpg", width: 1500, height: 1000, caption: "Open-plan workspace" },
-      { file: "office-03.jpg", width: 1500, height: 1000, caption: "Team members at work" },
-      { file: "office-04.jpg", width: 1500, height: 1000, caption: "Associates reviewing documents" },
-      { file: "office-05.jpg", width: 1500, height: 1000, caption: "Office corridor" },
-      { file: "office-06.jpg", width: 1500, height: 1000, caption: "Open-plan workspace" },
-      { file: "office-07.jpg", width: 1500, height: 1000, caption: "Office corridor" },
-      { file: "office-08.jpg", width: 1500, height: 1000, caption: "Team member at her desk" },
-      { file: "office-09.jpg", width: 1500, height: 1000, caption: "Legal team member at her desk" },
-      { file: "office-10.jpg", width: 1500, height: 1000, caption: "Open-plan workspace" },
-      { file: "office-11.jpg", width: 1500, height: 1000, caption: "Open-plan workspace" },
-      { file: "office-12.jpg", width: 1500, height: 1000, caption: "Legal team member at her desk" },
-      { file: "office-13.jpg", width: 1500, height: 1000, caption: "Legal team member at her workstation" },
-    ],
+    items: officePhotos.map((p) => ({ file: p.src.replace("/images/gallery/", ""), width: p.width, height: p.height, caption: p.caption })),
   },
   {
     id: "building",

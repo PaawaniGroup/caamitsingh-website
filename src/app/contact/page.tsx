@@ -34,7 +34,7 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal delay={100} className="space-y-8">
-            <Photo photo={photos.facade} ratio="aspect-[16/9]" sizes="(min-width: 1024px) 40vw, 100vw" />
+            <Photo photo={photos.facadeZoom} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 40vw, 100vw" />
             <div className="card divide-y divide-line">
               {items.map(({ icon: I, label, body }) => (
                 <div key={label} className="flex gap-4 p-6">

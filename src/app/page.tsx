@@ -6,7 +6,8 @@ import { HeroFrame } from "@/components/HeroFrame";
 import { CaptionedPhoto, Photo } from "@/components/Photo";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
-import { about, firm, founder, home, lifeAtFirm, photos, services } from "@/data/site";
+import { about, firm, founder, home, lifeAtFirm, officePhotos, photos, services } from "@/data/site";
+import { PhotoCarousel } from "@/components/PhotoCarousel";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -90,7 +91,7 @@ export default function HomePage() {
       <section className="section">
         <div className="container grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <Photo photo={photos.workstations} ratio="aspect-[5/4]" />
+            <PhotoCarousel photos={officePhotos.slice(0, 10)} label="Photographs of our office" />
           </Reveal>
           <Reveal delay={100}>
             <SectionHeading eyebrow="About the firm" title={`About ${firm.name}`} />
