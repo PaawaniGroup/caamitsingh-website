@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
 import type { Photo } from "@/data/site";
 
-type Tile = { span: string; shape: string; position: string; sizes: string };
+type Tile = { span: string; shape: string; position: string; sizes: string; caption?: string };
 
 /**
  * Desktop: a 6 x 4 grid. The text card owns the top-left 3 x 3 block, ten photo tiles fill the rest exactly.
@@ -18,7 +18,7 @@ const TILES: Tile[] = [
   { span: "lg:[grid-area:3/5/4/6]", shape: "rounded-[1.25rem]", position: "50% 50%", sizes: "(min-width: 1024px) 200px, 50vw" },
   { span: "lg:[grid-area:4/1/5/2]", shape: "rounded-[1.25rem]", position: "50% 50%", sizes: "(min-width: 1024px) 200px, 50vw" },
   { span: "row-span-2 lg:row-span-1 lg:[grid-area:4/2/5/3]", shape: "rounded-[1.25rem]", position: "30% 50%", sizes: "(min-width: 1024px) 200px, 50vw" },
-  { span: "col-span-2 lg:[grid-area:4/3/5/5]", shape: "rounded-[999px]", position: "center 40%", sizes: "(min-width: 1024px) 400px, 100vw" },
+  { span: "col-span-2 lg:[grid-area:4/3/5/5]", shape: "rounded-[999px]", position: "center 40%", sizes: "(min-width: 1024px) 400px, 100vw", caption: "px-16 text-center" },
   { span: "lg:[grid-area:4/5/5/6]", shape: "rounded-[1.25rem]", position: "50% 50%", sizes: "(min-width: 1024px) 200px, 50vw" },
   { span: "lg:[grid-area:4/6/5/7]", shape: "rounded-[1.25rem]", position: "50% 50%", sizes: "(min-width: 1024px) 200px, 50vw" },
 ];
@@ -50,7 +50,7 @@ export function PhotoMosaic({ photos, badge, children }: { photos: Photo[]; badg
                   style={{ objectPosition: t.position, animationDelay: `${-i * 1.7}s` }}
                   className="mosaic-img object-cover"
                 />
-                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-8 text-sm text-white transition-transform duration-300 group-hover:translate-y-0 group-focus-within:translate-y-0">
+                <figcaption className={`${t.caption ?? "px-4"} pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/70 to-transparent pb-4 pt-10 text-sm text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.7)] transition-transform duration-300 group-hover:translate-y-0 group-focus-within:translate-y-0`}>
                   {p.caption}
                 </figcaption>
               </figure>
