@@ -19,6 +19,9 @@ export const metadata = pageMeta(
 
 const statIcons = [CalendarDays, Users, Scale, Handshake];
 
+/** Office tour for the hero slideshow: building, entrance, corridor, then the workspaces. */
+const HERO_SLIDES = [photos.facadeZoom, photos.entrance, officePhotos[11], officePhotos[0], officePhotos[2], officePhotos[7], officePhotos[13], officePhotos[9]];
+
 /** Order matters: PhotoMosaic places the first tile big, the third as an arch, and so on. */
 const MOSAIC_PHOTOS = [0, 8, 13, 7, 9, 11, 3, 2, 4, 5].map((i) => officePhotos[i]);
 
@@ -40,7 +43,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="hero-in-3">
-              <HeroFrame photo={photos.corridor} />
+              <HeroFrame photos={HERO_SLIDES} />
             </div>
           </div>
         </div>

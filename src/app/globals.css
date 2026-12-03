@@ -97,6 +97,8 @@
 /* Photo mosaic: slow drift on every tile, quicker zoom on hover, spinning seal */
 @keyframes mosaic-drift { from { transform: scale(1.02); } to { transform: scale(1.12); } }
 @keyframes mosaic-spin { to { transform: rotate(360deg); } }
+@keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.09); } }
+.hero-zoom { animation: hero-zoom 6.5s ease-out both; }
 .mosaic-img { animation: mosaic-drift 9s ease-in-out infinite alternate; transition: filter 0.4s; }
 .mosaic-tile { transition: transform 0.4s ease, box-shadow 0.4s ease; }
 .mosaic-tile:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgb(15 67 74 / 0.55); }
@@ -105,7 +107,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .mosaic-img, .mosaic-spin { animation: none; }
+  .mosaic-img, .mosaic-spin, .hero-zoom { animation: none; }
   .mosaic-tile { transition: none; }
   .hero-in, .hero-in-2, .hero-in-3 { animation: none; }
   .js .reveal:not(.in) { opacity: 1; transform: none; }
