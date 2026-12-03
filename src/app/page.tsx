@@ -7,7 +7,7 @@ import { CaptionedPhoto, Photo } from "@/components/Photo";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { about, firm, founder, home, lifeAtFirm, officePhotos, photos, services } from "@/data/site";
-import { PhotoCarousel } from "@/components/PhotoCarousel";
+import { PhotoMosaic } from "@/components/PhotoMosaic";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -18,6 +18,9 @@ export const metadata = pageMeta(
 );
 
 const statIcons = [CalendarDays, Users, Scale, Handshake];
+
+/** Order matters: PhotoMosaic places the first tile big, the third as an arch, and so on. */
+const MOSAIC_PHOTOS = [0, 2, 13, 8, 7, 9, 3, 11, 4, 5].map((i) => officePhotos[i]);
 
 export default function HomePage() {
   return (
@@ -87,18 +90,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ABOUT PREVIEW */}
+      {/* ABOUT PREVIEW: heading and text on top, every office photo below at once */}
       <section className="section">
-        <div className="container grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <Reveal>
-            <PhotoCarousel photos={officePhotos.slice(0, 10)} label="Photographs of our office" />
-          </Reveal>
-          <Reveal delay={100}>
-            <SectionHeading eyebrow="About the firm" title={`About ${firm.name}`} />
-            <p className="mt-6">{about.paragraphs[0]}</p>
-            <p className="mt-4">{about.paragraphs[2]}</p>
-            <Link href="/about" className="btn btn-primary mt-8">Read More<span className="sr-only"> about {firm.name}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-          </Reveal>
+        <div className="container">
+          <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-20">
+            <Reveal>
+              <SectionHeading eyebrow="About the firm" title={`About ${firm.name}`} />
+            </Reveal>
+            <Reveal delay={100}>
+              <p>{about.paragraphs[0]}</p>
+              <p className="mt-4">{about.paragraphs[2]}</p>
+              <Link href="/about" className="btn btn-primary mt-8">Read More<span className="sr-only"> about {firm.name}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </Reveal>
+          </div>
+          <div className="mt-12 lg:mt-16">
+            <PhotoMosaic photos={MOSAIC_PHOTOS} badge={{ top: "43 professionals", bottom: firm.city }} />
+          </div>
         </div>
       </section>
 
