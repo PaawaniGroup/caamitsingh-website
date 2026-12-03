@@ -13,7 +13,6 @@
 // ---------------------------------------------------------------------------
 export const firm = {
   name: "Singh Amit & Associates",
-  shortName: "SA&A",
   tagline: "Chartered Accountants & Legal Advisors",
   signature: "Your Trust. Our Expertise. Your Growth.",
   city: "Roorkee",

@@ -20,7 +20,7 @@ export const metadata = pageMeta(
 const statIcons = [CalendarDays, Users, Scale, Handshake];
 
 /** Order matters: PhotoMosaic places the first tile big, the third as an arch, and so on. */
-const MOSAIC_PHOTOS = [0, 2, 13, 8, 7, 9, 3, 11, 4, 5].map((i) => officePhotos[i]);
+const MOSAIC_PHOTOS = [0, 8, 13, 7, 9, 11, 3, 2, 4, 5].map((i) => officePhotos[i]);
 
 export default function HomePage() {
   return (
@@ -90,25 +90,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ABOUT PREVIEW: heading and text on top, every office photo below at once */}
+      {/* ABOUT PREVIEW: the text is a tile inside the photo grid, so words and pictures read as one piece */}
       <section className="section">
         <div className="container">
-          <Reveal>
-            <SectionHeading eyebrow="About the firm" title={`About ${firm.name}`} />
-          </Reveal>
-          <Reveal delay={100}>
-            {/* Left: first paragraph. Right: second paragraph plus the button, so both columns end level. */}
-            <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-16">
-              <p>{about.paragraphs[0]}</p>
-              <div>
-                <p>{about.paragraphs[2]}</p>
-                <Link href="/about" className="btn btn-primary mt-6">Read More<span className="sr-only"> about {firm.name}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-              </div>
-            </div>
-          </Reveal>
-          <div className="mt-12 lg:mt-16">
-            <PhotoMosaic photos={MOSAIC_PHOTOS} badge={{ top: "43 professionals", bottom: firm.city }} />
-          </div>
+          <PhotoMosaic photos={MOSAIC_PHOTOS} badge={{ top: "43 professionals", bottom: firm.city }}>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-yellow">About the firm</p>
+            <h2 className="mt-2 text-3xl !text-on-primary md:text-4xl">{`About ${firm.name}`}</h2>
+            <span className="mt-4 block h-[3px] w-12 bg-yellow" aria-hidden="true" />
+            <p className="mt-5 text-base leading-7 !text-on-primary/90">{about.paragraphs[0]}</p>
+            <p className="mt-3 text-base leading-7 !text-on-primary/90">{about.paragraphs[2]}</p>
+            <Link href="/about" className="btn btn-accent mt-6 self-start">Read More<span className="sr-only"> about {firm.name}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          </PhotoMosaic>
         </div>
       </section>
 

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: { default: `${firm.name} | ${firm.tagline}`, template: `%s | ${firm.name}` },
   description: `${firm.name}: ${firm.tagline} in ${firm.city}, ${firm.region}.`,
   openGraph: { siteName: firm.name, locale: "en_IN", type: "website" },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/icon.png", apple: "/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {
