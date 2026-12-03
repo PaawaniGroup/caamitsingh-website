@@ -64,7 +64,7 @@ export function PhotoMosaic({ photos, badge, children }: { photos: Photo[]; badg
         <div className="mosaic-seal relative h-full w-full rounded-full bg-yellow text-[#0F434A] shadow-xl ring-[3px] ring-[var(--bg,#F9FAF9)]">
           <svg viewBox="0 0 120 120" className="mosaic-spin absolute inset-0 h-full w-full">
             <defs><path id="seal-circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" /></defs>
-            <text fill="currentColor" fontSize="10.5" fontWeight="600" letterSpacing="3.2">
+            <text fill="currentColor" fontSize="9.5" fontWeight="600" textLength="278" lengthAdjust="spacing">
               <textPath href="#seal-circle">{`${badge.top} · ${badge.bottom} · `.toUpperCase()}</textPath>
             </text>
           </svg>

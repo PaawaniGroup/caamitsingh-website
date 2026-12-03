@@ -93,7 +93,7 @@ export default function HomePage() {
       {/* ABOUT PREVIEW: the text is a tile inside the photo grid, so words and pictures read as one piece */}
       <section className="section">
         <div className="container">
-          <PhotoMosaic photos={MOSAIC_PHOTOS} badge={{ top: "43 professionals", bottom: firm.city }}>
+          <PhotoMosaic photos={MOSAIC_PHOTOS} badge={{ top: "Chartered Accountancy", bottom: firm.city }}>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-yellow">About the firm</p>
             <h2 className="mt-2 text-3xl !text-on-primary md:text-4xl">{`About ${firm.name}`}</h2>
             <span className="mt-4 block h-[3px] w-12 bg-yellow" aria-hidden="true" />
