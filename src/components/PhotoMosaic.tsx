@@ -49,15 +49,15 @@ export function PhotoMosaic({ photos, badge }: { photos: Photo[]; badge: { top: 
       </ul>
 
       {/* Rotating seal where the big tile meets its neighbours (desktop only) */}
-      <div className="pointer-events-none absolute left-[33.3%] top-[66.6%] z-10 hidden h-32 w-32 -translate-x-1/2 -translate-y-1/2 lg:block" aria-hidden="true">
-        <div className="mosaic-seal relative h-full w-full rounded-full bg-primary text-on-primary shadow-xl ring-4 ring-[var(--bg,#F9FAF9)]">
+      <div className="pointer-events-none absolute left-[33.3%] top-[66.6%] z-10 hidden h-24 w-24 -translate-x-1/2 -translate-y-1/2 lg:block" aria-hidden="true">
+        <div className="mosaic-seal relative h-full w-full rounded-full bg-primary text-on-primary shadow-xl ring-[3px] ring-[var(--bg,#F9FAF9)]">
           <svg viewBox="0 0 120 120" className="mosaic-spin absolute inset-0 h-full w-full">
             <defs><path id="seal-circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" /></defs>
             <text fill="currentColor" fontSize="10.5" fontWeight="600" letterSpacing="3.2">
               <textPath href="#seal-circle">{`${badge.top} · ${badge.bottom} · `.toUpperCase()}</textPath>
             </text>
           </svg>
-          <span className="absolute inset-0 flex items-center justify-center font-display text-2xl font-semibold text-yellow">SA&amp;A</span>
+          <span className="absolute inset-0 flex items-center justify-center font-display text-lg font-semibold text-yellow">SA&amp;A</span>
         </div>
       </div>
     </div>
