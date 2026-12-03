@@ -97,11 +97,14 @@ export default function HomePage() {
             <SectionHeading eyebrow="About the firm" title={`About ${firm.name}`} />
           </Reveal>
           <Reveal delay={100}>
+            {/* Left: first paragraph. Right: second paragraph plus the button, so both columns end level. */}
             <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-16">
               <p>{about.paragraphs[0]}</p>
-              <p>{about.paragraphs[2]}</p>
+              <div>
+                <p>{about.paragraphs[2]}</p>
+                <Link href="/about" className="btn btn-primary mt-6">Read More<span className="sr-only"> about {firm.name}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              </div>
             </div>
-            <Link href="/about" className="btn btn-primary mt-8">Read More<span className="sr-only"> about {firm.name}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </Reveal>
           <div className="mt-12 lg:mt-16">
             <PhotoMosaic photos={MOSAIC_PHOTOS} badge={{ top: "43 professionals", bottom: firm.city }} />
