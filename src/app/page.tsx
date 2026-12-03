@@ -93,16 +93,16 @@ export default function HomePage() {
       {/* ABOUT PREVIEW: heading and text on top, every office photo below at once */}
       <section className="section">
         <div className="container">
-          <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-20">
-            <Reveal>
-              <SectionHeading eyebrow="About the firm" title={`About ${firm.name}`} />
-            </Reveal>
-            <Reveal delay={100}>
+          <Reveal>
+            <SectionHeading eyebrow="About the firm" title={`About ${firm.name}`} />
+          </Reveal>
+          <Reveal delay={100}>
+            <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-16">
               <p>{about.paragraphs[0]}</p>
-              <p className="mt-4">{about.paragraphs[2]}</p>
-              <Link href="/about" className="btn btn-primary mt-8">Read More<span className="sr-only"> about {firm.name}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-            </Reveal>
-          </div>
+              <p>{about.paragraphs[2]}</p>
+            </div>
+            <Link href="/about" className="btn btn-primary mt-8">Read More<span className="sr-only"> about {firm.name}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          </Reveal>
           <div className="mt-12 lg:mt-16">
             <PhotoMosaic photos={MOSAIC_PHOTOS} badge={{ top: "43 professionals", bottom: firm.city }} />
           </div>

@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${display.variable} ${sans.variable}`}>
       <head>
         {/* Enables scroll-reveal / disclaimer only when JavaScript is available; remembers acceptance */}
         <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('saa-disclaimer-accepted')==='yes')d.classList.add('saa-ok')}catch(e){}" }} />
