@@ -604,7 +604,7 @@ export const photos = {
   legalWorkstation: photo("legal-workstation", "A member of the legal team working at her workstation", "Legal compliance workstation", 1536, 1024),
   desk: photo("gallery/office-10", "Two associates reviewing documents at a desk", "Associates reviewing documents", 1536, 1024),
   workstations: photo("office-workstations", "Accounts and compliance workstations in the office", "Accounts and compliance team at work", 1536, 1024),
-  meeting: photo("gallery/meetings-03", "Team members taking notes at a meeting in the conference room", "Team working session", 1500, 1000),
+  meeting: photo("about-meeting", "Team members taking notes at a meeting in the conference room", "Team working session", 1536, 1024),
   meeting2: photo("meeting-room-2", "Team members taking notes at a meeting in the conference room", "Team members in a working session"),
   training: photo("training-session", "A team member presenting at an internal training session", "Internal training session at the office"),
   diwaliSeated: photo("diwali-team-seated", "Team members seated together at the Diwali celebration", "Diwali celebration with the team"),

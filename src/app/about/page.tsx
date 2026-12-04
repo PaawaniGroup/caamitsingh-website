@@ -53,7 +53,7 @@ export default function AboutPage() {
             <p className="mt-8 font-display text-2xl text-muted">{firm.signature}</p>
           </Reveal>
           <Reveal delay={100}>
-            <Photo photo={photos.meeting} ratio="aspect-[5/4]" />
+            <Photo photo={photos.meeting} ratio="aspect-[5/4]" position="45% 50%" />
           </Reveal>
         </div>
       </section>
