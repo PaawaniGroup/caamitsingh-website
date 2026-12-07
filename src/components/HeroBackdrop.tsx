@@ -45,7 +45,7 @@ export function HeroBackdrop({ src, poster }: { src: string; poster: string }) {
             className="absolute inset-0 h-full w-full object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0F434A]/95 via-[#0F434A]/80 to-[#0F434A]/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F434A]/95 via-[#0F434A]/75 to-[#0F434A]/35" />
       </div>
       {enabled && (
         <button

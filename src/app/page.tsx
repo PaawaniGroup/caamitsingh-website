@@ -3,7 +3,6 @@ import { ArrowRight, CalendarDays, Handshake, Scale, Users } from "lucide-react"
 import { Counter } from "@/components/Counter";
 import { CtaBand, SectionHeading, ServiceCard } from "@/components/Blocks";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
-import { HeroFrame } from "@/components/HeroFrame";
 import { CaptionedPhoto, Photo } from "@/components/Photo";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
@@ -20,9 +19,6 @@ export const metadata = pageMeta(
 
 const statIcons = [CalendarDays, Users, Scale, Handshake];
 
-/** Office tour for the hero slideshow: building, entrance, corridor, then the workspaces. */
-const HERO_SLIDES = [photos.facadeZoom, photos.entrance, officePhotos[11], officePhotos[0], officePhotos[2], officePhotos[7], officePhotos[13], officePhotos[9]];
-
 /** Order matters: PhotoMosaic places the first tile big, the third as an arch, and so on. */
 const MOSAIC_PHOTOS = [0, 8, 13, 7, 9, 11, 3, 2, 4, 5].map((i) => officePhotos[i]);
 
@@ -33,19 +29,16 @@ export default function HomePage() {
       <section>
         <div className="bg-hero relative text-white">
           <HeroBackdrop src="/videos/office-tour.mp4" poster="/videos/office-tour-poster.jpg" />
-          <div className="container relative z-10 grid items-center gap-10 pb-24 pt-10 md:pb-28 md:pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-            <div>
+          <div className="container relative z-10 pb-28 pt-16 md:pb-40 md:pt-24">
+            <div className="max-w-3xl">
               <p className="eyebrow !text-white hero-in">{home.hero.eyebrow}</p>
               <span className="brass-rule mt-3" aria-hidden="true" />
-              <h1 className="hero-in-2 mt-6 text-4xl !text-white sm:text-5xl">{home.hero.title}</h1>
+              <h1 className="hero-in-2 mt-6 text-4xl !text-white sm:text-5xl lg:text-6xl">{home.hero.title}</h1>
               <p className="hero-in-3 mt-6 max-w-2xl text-lg text-white/85">{home.hero.sub}</p>
               <div className="hero-in-3 mt-9 flex flex-wrap gap-4">
                 <Link href="/services" className="btn btn-accent">Explore Services <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
                 <Link href="/contact" className="btn btn-outline-light">Book a Consultation</Link>
               </div>
-            </div>
-            <div className="hero-in-3">
-              <HeroFrame photos={HERO_SLIDES} />
             </div>
           </div>
         </div>
