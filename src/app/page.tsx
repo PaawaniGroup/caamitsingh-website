@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Handshake, Scale, Users } from "lucide-react";
 import { Counter } from "@/components/Counter";
 import { CtaBand, SectionHeading, ServiceCard } from "@/components/Blocks";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { HeroFrame } from "@/components/HeroFrame";
 import { CaptionedPhoto, Photo } from "@/components/Photo";
 import { Icon } from "@/components/Icon";
@@ -30,8 +31,9 @@ export default function HomePage() {
     <>
       {/* HERO */}
       <section>
-        <div className="bg-hero text-white">
-          <div className="container grid items-center gap-10 pb-24 pt-10 md:pb-28 md:pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="bg-hero relative text-white">
+          <HeroBackdrop src="/videos/office-tour.mp4" poster="/videos/office-tour-poster.jpg" />
+          <div className="container relative z-10 grid items-center gap-10 pb-24 pt-10 md:pb-28 md:pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
             <div>
               <p className="eyebrow !text-white hero-in">{home.hero.eyebrow}</p>
               <span className="brass-rule mt-3" aria-hidden="true" />
